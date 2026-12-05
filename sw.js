@@ -1,5 +1,5 @@
 /* 4조 교대 근무표 — 오프라인 대비 캐시 (온라인일 때는 항상 최신 파일, 오프라인일 때 캐시 사용) */
-const CACHE = 'shift4-v6';
+const CACHE = 'shift4-v7';
 const ASSETS = [
   './',
   './index.html',

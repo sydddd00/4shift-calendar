@@ -426,7 +426,6 @@
     const chips = s.teams.map((t, i) => {
       const te = effective(s, i, ti);
       return '<span class="tc-team' + (i === s.myTeam ? ' me' : '') + '">' +
-        '<i class="dot ' + effDot(te) + '"></i>' +
         '<span class="tn">' + esc(t.name) + '</span>' +
         esc(effShort(te)) + '</span>';
     }).join('');
@@ -494,12 +493,14 @@
   }
 
   function renderLegend() {
-    const items = [
-      ['c-D', '오전 06–14'], ['c-E', '오후 14–22'], ['c-N', '야간 22–06'], ['c-O', '휴무'],
-      ['c-annual', '연차'], ['c-vac', '휴가'], ['c-comp', '대체휴무'], ['c-ot', '특근']
+    const main = [
+      ['c-D', '오전 06–14'], ['c-E', '오후 14–22'], ['c-N', '야간 22–06'], ['c-O', '휴무']
     ];
-    $('legend').innerHTML = items.map(([c, t]) =>
-      '<span><i class="dot ' + c + '"></i>' + t + '</span>').join('');
+    const sub = ['연차', '휴가', '대체휴무', '특근'];
+    $('legend').innerHTML =
+      '<div class="lg-main">' + main.map(([c, t]) =>
+        '<span class="lg-item"><i class="dot ' + c + '"></i>' + t + '</span>').join('') + '</div>' +
+      '<div class="lg-sub">그 외 ' + sub.join(' · ') + '</div>';
   }
 
   function renderLeave() {
